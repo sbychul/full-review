@@ -5,10 +5,10 @@ import os from 'node:os';
 import { installAgents } from './lib/install.mjs';
 
 const LABEL = {
-  created: '새로 설치함',
-  updated: '갱신함 (이전 파일은 reviewer.md.bak)',
-  unchanged: '이미 최신',
-  skipped: '설치된 흔적이 없어서 건너뜀',
+  created: 'installed',
+  updated: 'updated (previous file kept as reviewer.md.bak)',
+  unchanged: 'already up to date',
+  skipped: 'not found on this computer, skipped',
 };
 
 const source = fs.readFileSync(new URL('../agents/reviewer.md', import.meta.url), 'utf8');
