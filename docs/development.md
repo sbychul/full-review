@@ -22,3 +22,4 @@
 - `reviewer`는 `agents/reviewer.md`만 고친다. Antigravity용은 설치할 때 변환된다.
 - `reviewer`에 새 도구나 Claude 전용 표현을 넣으면 `scripts/lib/antigravity.mjs`에 대응도 추가한다. 빠뜨리면 테스트가 실패한다.
 - `agents/reviewer.md`와 `skills/full-review/axes/_common.md`에는 겹치는 규칙이 있다. 한쪽을 바꾸면 다른 쪽도 확인한다.
+- `README.md`(영어)가 기본이다. 고치면 `README.ko.md`도 같이 고친다.

@@ -1,51 +1,55 @@
 # full-review
 
-커밋이나 PR 전에 돌리는 코드 리뷰 스킬. Claude Code와 Antigravity에서 쓸 수 있다.
+[한국어](README.ko.md)
 
-- 프로젝트의 빌드, 타입체크, 린트, 테스트를 실행한다.
-- 버그, 보안, Spring, QA, 단순화, 코드 규칙, 스펙, UI를 리뷰어가 나눠서 동시에 본다.
-- 앱을 직접 띄워서 확인한다.
-- 결과를 심각도순 번호 목록 하나로 보여준다. 코드는 고칠 번호를 골랐을 때만 수정한다.
+A code review skill to run before you commit or open a PR. Works in Claude Code and Antigravity.
 
-## 설치
+- Runs your project's build, typecheck, lint and tests.
+- Splits the review across parallel reviewers: bugs, security, Spring, QA, over-engineering, code standards, spec and UI.
+- Launches the app and checks what you changed.
+- Gives you one numbered list, most severe first. It edits code only when you pick the numbers to fix.
 
-[Node.js](https://nodejs.org) 20 이상과 Git이 필요하다.
+Reports are written in the language you use.
 
-```powershell
+## Install
+
+You need [Node.js](https://nodejs.org) 20 or later and Git.
+
+```sh
 npx skills add https://github.com/sbychul/full-review.git -g -a claude-code antigravity
 npx git+https://github.com/sbychul/full-review.git
 ```
 
-첫 줄은 스킬을, 둘째 줄은 스킬이 쓰는 `reviewer` 에이전트를 설치한다. 끝나면 Claude Code나 Antigravity를 다시 시작한다.
+The first line installs the skill. The second installs the `reviewer` agent it uses. Restart Claude Code or Antigravity when both are done.
 
-## 업데이트
+## Update
 
-```powershell
+```sh
 npx skills update full-review -g
 npx git+https://github.com/sbychul/full-review.git
 ```
 
-설치된 파일을 직접 고쳤다면 업데이트할 때 덮어쓴다. 이전 `reviewer`는 `reviewer.md.bak`으로 남는다.
+Updating overwrites any changes you made to the installed files. Your previous `reviewer` is kept as `reviewer.md.bak`.
 
-## 사용
+## Use
 
-| 입력 | 리뷰 대상 |
+| Input | What it reviews |
 |---|---|
-| `/full-review` | 커밋하지 않은 변경 (모드를 먼저 물어봄) |
-| `/full-review staged` | 스테이징한 변경 |
-| `/full-review branch` | 이 브랜치의 모든 변경 |
-| `/full-review last 3` | 최근 커밋 3개 |
-| `/full-review #12` | PR 12번 |
-| `/full-review repo` | 레포 전체 |
-| `/full-review src/app` | 폴더나 파일 |
+| `/full-review` | Uncommitted changes (asks which mode first) |
+| `/full-review staged` | Staged changes |
+| `/full-review branch` | Everything on this branch |
+| `/full-review last 3` | The last 3 commits |
+| `/full-review #12` | PR 12 |
+| `/full-review repo` | The whole repo |
+| `/full-review src/app` | A folder or file |
 
-- 뒤에 `:quick`을 붙이면 빌드·테스트와 버그, 보안, 스펙, Spring만 본다. 예: `branch:quick`
-- PR은 기본이 quick이다. 전부 보려면 `#12:full`
-- "커밋하기 전에 풀 리뷰 해줘"처럼 말로 불러도 된다.
-- 리포트가 나온 뒤 `fix 2 5`라고 하면 2번과 5번을 고친다.
+- Add `:quick` to run only the build and test checks plus bugs, security, spec and Spring. Example: `branch:quick`
+- PRs use quick mode by default. For everything, use `#12:full`.
+- You can also just ask: "full review before I commit".
+- After the report, say `fix 2 5` to fix numbers 2 and 5.
 
-PR 리뷰에는 [GitHub CLI](https://cli.github.com)가 필요하다.
+Reviewing PRs needs the [GitHub CLI](https://cli.github.com).
 
-## 라이선스
+## License
 
-[MIT](LICENSE). 일부 문장과 아이디어는 다른 오픈소스 스킬에서 가져왔다. 출처와 라이선스는 [THIRD_PARTY_NOTICES.md](skills/full-review/THIRD_PARTY_NOTICES.md)에 있다.
+[MIT](LICENSE). Some text and ideas come from other open source skills. See [THIRD_PARTY_NOTICES.md](skills/full-review/THIRD_PARTY_NOTICES.md) for sources and licenses.
