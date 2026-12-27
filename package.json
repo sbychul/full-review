@@ -1,0 +1,12 @@
+{
+  "name": "full-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pre-ship code review skill for Claude Code and Antigravity",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "full-review": "scripts/install-agents.mjs" },
+  "files": ["agents", "scripts", "skills"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
