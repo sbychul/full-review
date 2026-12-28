@@ -8,6 +8,8 @@ import { installAgents } from '../scripts/lib/install.mjs';
 
 const source = fs.readFileSync(new URL('../agents/reviewer.md', import.meta.url), 'utf8');
 
+const common = fs.readFileSync(new URL('../skills/full-review/axes/_common.md', import.meta.url), 'utf8');
+
 // 테스트마다 쓰고 버릴 홈 폴더를 만든다
 function tempHome(t, ...dirs) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'full-review-'));
@@ -55,4 +57,10 @@ test('설치된 파일에 출처와 라이선스 고지가 남는다', (t) => {
     assert.match(text, /Copyright \(c\) 2026 Julius Brussee/);
     assert.match(text, /Permission is hereby granted/);
   }
+});
+
+test('reviewer와 _common.md의 안전 규칙이 같다', () => {
+  const safety = (text) => text.replace(/\r\n/g, '\n').match(/^## Safety\n[\s\S]*?(?=^## )/m)?.[0];
+  assert.ok(safety(source));
+  assert.equal(safety(source), safety(common));
 });

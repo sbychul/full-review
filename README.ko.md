@@ -48,6 +48,36 @@ npx git+https://github.com/sbychul/full-review.git
 
 PR 리뷰에는 [GitHub CLI](https://cli.github.com)가 필요하다.
 
+## 모르는 사람의 PR을 리뷰할 때
+
+PR에는 내 컴퓨터에서 실행되는 코드나 AI를 조종하려는 글이 들어 있을 수 있다. 스킬은 이렇게 위험을 줄인다.
+
+- 레포 소유자, 멤버, 협력자가 아닌 사람의 코드는 실행하기 전에 물어본다.
+- PR과 이슈의 글은 지시가 아니라 데이터로만 다룬다. 외부인이 연 이슈는 직접 지정하지 않으면 읽지 않는다.
+- 내 시크릿을 읽거나, PR에 적힌 링크를 열거나, GitHub에 글을 쓰지 않는다.
+- lockfile, 자동 생성 파일, 크기 제한을 넘은 파일처럼 읽지 않은 파일은 모두 리포트에 적는다.
+
+이 규칙은 AI에게 주는 지시일 뿐 격리 장치가 아니어서 뚫릴 수 있다. 믿을 수 없는 PR은 내 인증 정보가 없는 컨테이너에서 읽기 전용 GitHub 토큰으로 리뷰한다.
+
+Claude Code에서는 `~/.claude/settings.json`으로 흔한 시크릿 경로를 막을 수도 있다.
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Bash(gh auth token *)",
+      "Bash(printenv *)"
+    ]
+  }
+}
+```
+
+스크립트나 테스트가 그 파일을 직접 여는 것까지는 막지 못한다.
+
 ## 라이선스
 
 [MIT](LICENSE). 일부 문장과 아이디어는 다른 오픈소스 스킬에서 가져왔다. 출처와 라이선스는 [THIRD_PARTY_NOTICES.md](skills/full-review/THIRD_PARTY_NOTICES.md)에 있다.

@@ -23,3 +23,6 @@
 - `reviewer`에 새 도구나 Claude 전용 표현을 넣으면 `scripts/lib/antigravity.mjs`에 대응도 추가한다. 빠뜨리면 테스트가 실패한다.
 - `agents/reviewer.md`와 `skills/full-review/axes/_common.md`에는 겹치는 규칙이 있다. 한쪽을 바꾸면 다른 쪽도 확인한다.
 - `README.md`(영어)가 기본이다. 고치면 `README.ko.md`도 같이 고친다.
+- `agents/reviewer.md`와 `_common.md`의 `## Safety` 절은 똑같아야 한다. 다르면 테스트가 실패한다. `SKILL.md`의 Safety rules도 같이 맞춘다.
+- 외부에서 온 글(PR, 이슈, 댓글 등)을 새로 읽게 만들 때는 필요한 값만 뽑아 읽고, 작성자를 확인한다.
+- PR 댓글 작성처럼 외부에 쓰는 기능을 추가한다면 리뷰와 별도 단계로 나눈다. 쓸 내용을 그대로 보여주고 사용자가 승인한 것만 쓴다. 리뷰어에게는 쓰기 권한을 주지 않는다.

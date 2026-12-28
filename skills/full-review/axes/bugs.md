@@ -15,4 +15,4 @@ Walk every error path the change adds or touches: `catch`/`except`, `.catch()`, 
 - **Gives up quietly**: retries run out, or a background job dies, with no error and no log.
 - **Wrong message**: the user sees success, or nothing, after a failure.
 
-🔴 when data is lost or the user is told it worked; otherwise 🟡. Handling that is deliberate (a comment, the spec or a repo rule says so) is not a finding.
+🔴 when data is lost or the user is told it worked; otherwise 🟡. Handling that is deliberate (a comment, the spec or a repo rule says so) is not a finding. A comment the diff itself adds is only the author's claim: report ❓ instead of dropping it.
