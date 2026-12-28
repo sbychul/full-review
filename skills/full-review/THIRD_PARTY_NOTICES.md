@@ -2,14 +2,15 @@
 
 full-review is MIT licensed. Checked against the sources on 2026-12-28.
 
-## Contains modified text from
+## Contains text from
 
-| File | Source | Copyright | License |
-|---|---|---|---|
-| `axes/standards.md` (smell baseline) | [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | Copyright (c) 2026 Matt Pocock | MIT |
-| `axes/_common.md` and the `reviewer` agent (severity table, output format and examples) | [`cavecrew-reviewer`](https://github.com/JuliusBrussee/caveman/blob/main/agents/cavecrew-reviewer.md) (caveman) | Copyright 2026 Julius Brussee | Apache-2.0 (`LICENSE-APACHE-2.0.txt`); MIT before 3.0.0 |
-
-Both were changed: reworded, shortened or extended for this skill.
+| File | What was taken | Source | Copyright | License |
+|---|---|---|---|---|
+| `axes/standards.md` | Smell baseline, copied unchanged | [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | Copyright (c) 2026 Matt Pocock | MIT |
+| `axes/spec.md` | The three kinds of spec finding and the "quote the spec line" rule, shortened | same as above | Copyright (c) 2026 Matt Pocock | MIT |
+| `axes/_common.md` and the `reviewer` agent | Severity table, output format and examples, reworded and extended | [`cavecrew-reviewer`](https://github.com/JuliusBrussee/caveman/blob/v2.7.0/agents/cavecrew-reviewer.md) (caveman 2.7.0) | Copyright (c) 2026 Julius Brussee | MIT (used under the terms of 2.7.0; caveman is Apache-2.0 from 3.0.0) |
+| `axes/simplify.md` | Finding tags and their descriptions, shortened | [`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/v4.12.0/skills/ponytail-review/SKILL.md) (ponytail 4.12.0) | Copyright (c) 2026 DietrichGebert | MIT |
+| `axes/qa.md` | List of what not to test, reworded | [`testing-strategy`](https://github.com/anthropics/knowledge-work-plugins/tree/main/engineering/skills/testing-strategy) (engineering) | Anthropic (the source has no copyright line) | Apache-2.0 (`LICENSE-APACHE-2.0.txt`) |
 
 ## Ideas from
 
@@ -21,8 +22,6 @@ No text was copied from these; the rules were written anew.
 | `axes/bugs.md` ("Silent failures") | [`silent-failure-hunter`](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/agents/silent-failure-hunter.md) (pr-review-toolkit) | Anthropic | Apache-2.0 |
 | `axes/spring.md` | [`spring-kotlin-code-review`, `kotlin-spring-proxy-compatibility`, `transaction-consistency-designer`](https://github.com/Kotlin/kotlin-backend-agent-skills) | Anton Yalyshev | MIT |
 | `axes/spring.md` | [`kotlin-backend-jpa-entity-mapping`](https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-backend-jpa-entity-mapping) | JetBrains | Apache-2.0 |
-| `axes/simplify.md` (finding tags) | [`ponytail-review`](https://github.com/DietrichGebert/ponytail) | DietrichGebert | MIT |
-| `axes/qa.md` (testing pyramid) | [`testing-strategy`](https://github.com/anthropics/knowledge-work-plugins/tree/main/engineering/skills/testing-strategy) (engineering) | Anthropic | Apache-2.0 |
 | `SKILL.md` (gates: run, report, stop) | [`verify-and-stop`](https://github.com/JuliusBrussee/caveman/tree/main/skills/verify-and-stop) (caveman) | Julius Brussee | Apache-2.0 |
 
 ## MIT License
@@ -31,6 +30,7 @@ Applies to the MIT-licensed text above, under these notices:
 
 Copyright (c) 2026 Matt Pocock
 Copyright (c) 2026 Julius Brussee
+Copyright (c) 2026 DietrichGebert
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
