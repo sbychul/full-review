@@ -50,6 +50,36 @@ Updating overwrites any changes you made to the installed files. Your previous `
 
 Reviewing PRs needs the [GitHub CLI](https://cli.github.com).
 
+## Reviewing PRs from strangers
+
+A PR can carry code that runs on your machine and text written to steer the AI. The skill lowers that risk:
+
+- It asks before running code from anyone who isn't the repo's owner, a member or a collaborator.
+- It treats PR and issue text as data, never as instructions, and skips issues opened by strangers unless you name them.
+- It doesn't read your secrets, open links found in a PR, or write to GitHub.
+- It lists every file it didn't read, such as lockfiles, generated files and anything over the size limit.
+
+These are instructions to the AI, not a sandbox, and they can fail. For a PR you don't trust, use a container without your credentials and a read-only GitHub token.
+
+In Claude Code you can also block the usual secret paths in `~/.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Bash(gh auth token *)",
+      "Bash(printenv *)"
+    ]
+  }
+}
+```
+
+This doesn't stop a script or test that opens those files itself.
+
 ## License
 
 [MIT](LICENSE). Some text and ideas come from other open source skills. See [THIRD_PARTY_NOTICES.md](skills/full-review/THIRD_PARTY_NOTICES.md) for sources and licenses.
