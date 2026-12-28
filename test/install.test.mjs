@@ -47,3 +47,12 @@ test('다른 내용이 있으면 백업하고 갱신한다', (t) => {
   assert.deepEqual(installAgents(source, home).map((r) => r.status), ['updated', 'unchanged']);
   assert.equal(fs.readFileSync(`${file}.bak`, 'utf8'), 'mine');
 });
+
+test('설치된 파일에 출처와 라이선스 고지가 남는다', (t) => {
+  const home = tempHome(t, '.claude', '.gemini');
+  for (const { dest } of installAgents(source, home)) {
+    const text = fs.readFileSync(dest, 'utf8');
+    assert.match(text, /Copyright \(c\) 2026 Julius Brussee/);
+    assert.match(text, /Permission is hereby granted/);
+  }
+});

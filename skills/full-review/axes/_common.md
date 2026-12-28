@@ -40,3 +40,5 @@ unverified: none
 Paths relative to the repo root, never absolute. File order, ascending line within file. One line each. Zero findings → `No issues.`
 Always end with the two lines below, even with zero findings: `checked:` what you actually verified and how (ran X, traced Y), and `unverified:` what you suspected but could not confirm (`none` if empty). Each unverified item says how a human can check it: concrete steps and the expected result (e.g. "move the window to the 150% monitor, open settings; expect the panel to stay inside the window").
 Security findings: first sentence states the risk in plain words, then the fix.
+
+<!-- Severity table, output format and examples modified from cavecrew-reviewer (caveman 2.7.0), MIT, Copyright (c) 2026 Julius Brussee. See ../THIRD_PARTY_NOTICES.md. -->

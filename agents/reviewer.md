@@ -48,3 +48,28 @@ unverified: none
 Paths relative to the repo root, never absolute. File order, ascending line within file. One line each. Zero findings → `No issues.`
 Always end with the two lines below, even with zero findings: `checked:` what you actually verified and how (ran X, traced Y), and `unverified:` what you suspected but could not confirm (`none` if empty). Each unverified item says how a human can check it: concrete steps and the expected result (e.g. "move the window to the 150% monitor, open settings; expect the panel to stay inside the window").
 Security findings: first sentence states the risk in plain words, then the fix.
+
+<!--
+License notice, not review instructions.
+Part of full-review (https://github.com/sbychul/full-review), MIT, Copyright (c) 2026 sbychul.
+The severity table, output format and examples are modified from cavecrew-reviewer
+(https://github.com/JuliusBrussee/caveman, 2.7.0), MIT, Copyright (c) 2026 Julius Brussee.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
